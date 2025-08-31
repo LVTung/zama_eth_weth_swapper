@@ -1,0 +1,14 @@
+{
+  "network": "sepolia",
+  "contractAddress": "0xa06510b00b6375ca2a20a559350b38e51c77ec73",
+  "transactionHash": "0x0cd121d2681c4aa4d4f1b967eee259be9dc7211da13f6aad421460694e5f46f4",
+  "blockNumber": "9103990",
+  "gasUsed": "2357639",
+  "deployerAddress": "0xC345456d2c5c26C6CA705e82Aa345565bF46a6ed",
+  "timestamp": "2025-08-31T14:07:39.114Z",
+  "contractDetails": {
+    "name": "Wrapped Ether (1)",
+    "symbol": "WETH",
+    "totalSupply": "0"
+  }
+}

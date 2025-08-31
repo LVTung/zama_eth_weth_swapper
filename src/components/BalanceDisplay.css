@@ -1,0 +1,661 @@
+.balance-display-container {
+  max-width: 400px;
+  margin: 0 auto 2rem auto;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f7fafc, #edf2f7);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.balance-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  text-align: center;
+  margin: 0 0 1.5rem 0;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.balance-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.balance-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.eth-card {
+  border-color: #4299e1;
+}
+
+.eth-card:hover {
+  border-color: #3182ce;
+}
+
+.weth-card {
+  border-color: #48bb78;
+}
+
+.weth-card:hover {
+  border-color: #38a169;
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.balance-token-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.balance-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.balance-token-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.balance-token-label {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.balance-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+}
+
+.balance-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+}
+
+.balance-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #718096;
+}
+
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.balance-error {
+  color: #e53e3e;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  cursor: help;
+}
+
+.balance-error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #fed7d7;
+  border: 1px solid #feb2b2;
+  border-radius: 6px;
+  color: #c53030;
+}
+
+.error-icon {
+  font-size: 1rem;
+}
+
+.error-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .balance-display-container {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .balance-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .balance-card {
+    padding: 0.75rem;
+  }
+  
+  .balance-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .balance-value {
+    font-size: 1rem;
+  }
+}
+
+/* Dark mode support (if needed in the future) */
+@media (prefers-color-scheme: dark) {
+  .balance-display-container {
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+    border-color: #4a5568;
+  }
+  
+  .balance-title {
+    color: #f7fafc;
+  }
+  
+  .balance-card {
+    background: #1a202c;
+    border-color: #4a5568;
+  }
+  
+  .balance-token-name {
+    color: #f7fafc;
+  }
+  
+  .balance-value {
+    color: #f7fafc;
+  }
+  
+  .balance-error-message {
+    background: #742a2a;
+    border-color: #c53030;
+    color: #fed7d7;
+  }
+}/* FHE
+ and Privacy Indicators */
+.fhe-indicator {
+  font-size: 1rem;
+  opacity: 0.8;
+  cursor: help;
+}
+
+.privacy-toggle {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+.privacy-toggle:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Balance Status Styles */
+.balance-value.encrypted {
+  color: #805ad5;
+  font-style: italic;
+}
+
+.balance-value.decrypted {
+  color: #38a169;
+}
+
+.balance-value.error {
+  color: #e53e3e;
+}
+
+.balance-card.encrypted {
+  border-color: #805ad5;
+}
+
+.balance-card.decrypted {
+  border-color: #38a169;
+}
+
+.balance-card.error {
+  border-color: #e53e3e;
+}
+
+.balance-card.decrypting {
+  border-color: #3182ce;
+  animation: pulse 2s infinite;
+}
+
+/* FHE Controls */
+.fhe-controls {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.decrypt-button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.decrypt-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a67d8, #6b46c1);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.decrypt-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.decryption-error,
+.fhe-error {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #e53e3e;
+  background: #fed7d7;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #feb2b2;
+}
+
+.fhe-error {
+  color: #d69e2e;
+  background: #faf089;
+  border-color: #f6e05e;
+}
+
+/* FHE Status Information */
+.fhe-status-info {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #e6fffa, #f0fff4);
+  border: 1px solid #9ae6b4;
+  border-radius: 8px;
+}
+
+.fhe-status-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.fhe-icon {
+  font-size: 1rem;
+}
+
+.fhe-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2f855a;
+}
+
+.fhe-status-details {
+  font-size: 0.75rem;
+  color: #38a169;
+  line-height: 1.4;
+}
+
+/* Pulse animation for decrypting state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Enhanced responsive design for FHE features */
+@media (max-width: 480px) {
+  .balance-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .balance-indicators {
+    align-self: flex-end;
+  }
+  
+  .decrypt-button {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .fhe-status-info {
+    padding: 0.5rem;
+  }
+  
+  .fhe-status-details {
+    font-size: 0.7rem;
+  }
+}
+
+/* Dark mode support for FHE features */
+@media (prefers-color-scheme: dark) {
+  .privacy-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .decrypt-button {
+    background: linear-gradient(135deg, #4c51bf, #553c9a);
+  }
+  
+  .decrypt-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #434190, #4c1d95);
+  }
+  
+  .fhe-status-info {
+    background: linear-gradient(135deg, #1a202c, #2d3748);
+    border-color: #38a169;
+  }
+  
+  .fhe-title {
+    color: #68d391;
+  }
+  
+  .fhe-status-details {
+    color: #9ae6b4;
+  }
+  
+  .decryption-error {
+    background: #742a2a;
+    border-color: #c53030;
+    color: #fed7d7;
+  }
+  
+  .fhe-error {
+    background: #744210;
+    border-color: #d69e2e;
+    color: #faf089;
+  }
+}/
+* Enhanced FHE UX Features */
+.decrypting-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.decrypt-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.decryption-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.progress-spinner {
+  animation: pulse-slow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.retry-button {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.retry-button:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.retry-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.fallback-info {
+  margin-top: 0.25rem;
+}
+
+.fallback-info small {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.fhe-help-tooltip {
+  margin-left: auto;
+  cursor: help;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.fhe-help-tooltip:hover {
+  opacity: 1;
+}
+
+.help-icon {
+  font-size: 0.875rem;
+}
+
+.success-status {
+  color: #059669;
+  font-weight: 500;
+}
+
+.pending-status {
+  color: #d97706;
+  font-weight: 500;
+}
+
+.fhe-education {
+  margin-top: 0.75rem;
+}
+
+.fhe-learn-more {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.5rem;
+  background: #f9fafb;
+}
+
+.fhe-learn-more summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #374151;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.fhe-learn-more summary:hover {
+  background: #f3f4f6;
+}
+
+.education-content {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.education-content h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.education-content p {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.education-content ul {
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.education-content li {
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.fallback-explanation {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: 4px;
+}
+
+.fallback-explanation small {
+  color: #92400e;
+}
+
+/* Enhanced dark mode support */
+@media (prefers-color-scheme: dark) {
+  .fallback-info small {
+    color: #9ca3af;
+  }
+  
+  .fhe-learn-more {
+    background: #374151;
+    border-color: #4b5563;
+  }
+  
+  .fhe-learn-more summary {
+    color: #f9fafb;
+  }
+  
+  .fhe-learn-more summary:hover {
+    background: #4b5563;
+  }
+  
+  .education-content {
+    border-top-color: #4b5563;
+  }
+  
+  .education-content h4 {
+    color: #f9fafb;
+  }
+  
+  .education-content p,
+  .education-content ul,
+  .education-content li {
+    color: #d1d5db;
+  }
+  
+  .fallback-explanation {
+    background: #451a03;
+    border-color: #92400e;
+  }
+  
+  .fallback-explanation small {
+    color: #fbbf24;
+  }
+}
+
+/* Performance optimizations */
+.decrypt-button,
+.privacy-toggle,
+.retry-button {
+  will-change: transform;
+}
+
+.loading-spinner,
+.decrypt-spinner,
+.progress-spinner {
+  will-change: transform;
+}
+
+/* Accessibility improvements */
+.decrypt-button:focus,
+.privacy-toggle:focus,
+.retry-button:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.fhe-learn-more summary:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner,
+  .decrypt-spinner,
+  .progress-spinner {
+    animation: none;
+  }
+  
+  .balance-card:hover {
+    transform: none;
+  }
+  
+  .decrypt-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
